@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BETSy Redesign — Lean Canvas</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f7f7f5; color: #2c2c2a;
+  }
+  .header { max-width: 960px; margin: 0 auto 16px; }
+  .header h1 { font-size: 20px; font-weight: 600; margin: 0 0 2px; }
+  .header p { font-size: 12px; color: #888; margin: 0; }
+  .canvas { max-width: 960px; margin: 0 auto; }
+  .top-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1.2fr 1.4fr 1fr;
+    gap: 8px;
+  }
+  .split { display: flex; flex-direction: column; gap: 8px; }
+  .split .cell { flex: 1; }
+  .bottom-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-top: 8px;
+  }
+  .cell {
+    border-radius: 12px; padding: 14px 16px;
+    min-height: 120px; position: relative;
+  }
+  .cell h3 { font-size: 13px; font-weight: 600; margin: 0 0 3px; }
+  .cell .sub { font-size: 10px; margin: 0 0 10px; opacity: 0.55; }
+  .cell ul { margin: 0; padding: 0 0 0 16px; list-style: disc; }
+  .cell li { margin-bottom: 4px; display: flex; align-items: flex-start; gap: 4px; }
+  .cell li input {
+    flex: 1; border: none; border-bottom: 1px solid transparent;
+    background: transparent; font-size: 11.5px; line-height: 1.55;
+    font-family: inherit; padding: 1px 0; outline: none;
+  }
+  .cell li input:focus { border-bottom-color: currentColor; opacity: 0.7; }
+  .cell li button.del {
+    border: none; background: transparent; cursor: pointer;
+    font-size: 14px; padding: 0 2px; opacity: 0.3; line-height: 1;
+    color: inherit;
+  }
+  .cell li button.del:hover { opacity: 0.7; }
+  .cell .add-btn {
+    border: none; background: transparent; cursor: pointer;
+    font-size: 11px; padding: 6px 0 0; opacity: 0.4; color: inherit;
+  }
+  .cell .add-btn:hover { opacity: 0.7; }
+
+  /* Color themes */
+  .cell.blue { background: #E6F1FB; color: #0C447C; }
+  .cell.blue .sub { color: #185FA5; }
+  .cell.blue li input { color: #0C447C; }
+  .cell.pink { background: #FBEAF0; color: #72243E; }
+  .cell.pink .sub { color: #993556; }
+  .cell.pink li input { color: #72243E; }
+  .cell.green { background: #EAF3DE; color: #27500A; }
+  .cell.green .sub { color: #3B6D11; }
+  .cell.green li input { color: #27500A; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body { padding: 12px; }
+    .top-row { grid-template-columns: 1fr; }
+    .bottom-row { grid-template-columns: 1fr; }
+    .split { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>BETSy redesign — lean canvas</h1>
+  <p>Click any bullet to edit. Press Enter to add a new bullet. Backspace on empty to remove.</p>
+</div>
+
+<div class="canvas">
+  <div class="top-row">
+    <div class="cell blue" id="problem" style="min-height:200px"></div>
+    <div class="split">
+      <div class="cell blue" id="solution"></div>
+      <div class="cell blue" id="metrics"></div>
+    </div>
+    <div class="cell pink" id="vp" style="min-height:200px"></div>
+    <div class="split">
+      <div class="cell blue" id="advantage"></div>
+      <div class="cell blue" id="channels"></div>
+    </div>
+    <div class="cell blue" id="segments" style="min-height:200px"></div>
+  </div>
+  <div class="bottom-row">
+    <div class="cell green" id="cost"></div>
+    <div class="cell green" id="revenue"></div>
+  </div>
+</div>
+
+<script>
+const data = {
+  problem: {
+    label: "Problem", sub: "What top problems are you solving?",
+    items: [
+      "Leaders had no mobile access; required desktop + paper receipts mailed to CA",
+      "Finance got unreliable data — missing receipts, wrong categories, no fraud visibility",
+      "System untouched since 2008; couldn't scale with company growth"
+    ]
+  },
+  solution: {
+    label: "Solution", sub: "How are you solving the problems?",
+    items: [
+      "Mobile-first interface with offline receipt photo capture",
+      "Digital receipts linked to expense line items",
+      "Streamlined categorization workflow during trips (not after)",
+      "Preserved 15+ years of budget logic — no risky full rebuild"
+    ]
+  },
+  metrics: {
+    label: "Key metrics", sub: "How will you measure success?",
+    items: [
+      "21% increase in receipts submitted",
+      "100% elimination of paper receipt mailing",
+      "Finance team scaled without adding headcount",
+      "Leader adoption across 1,000+ global staff"
+    ]
+  },
+  vp: {
+    label: "Value proposition", sub: "What makes you different and worth noticing?",
+    items: [
+      "Built for life on a trip — not life at a desk",
+      "Offline-first: works in 60+ countries with no connectivity",
+      "Receipts + reports in one digital system for the first time",
+      "Automated reconciliation and audit-ready records",
+      "Real visibility into trip budgets and bad actors"
+    ]
+  },
+  advantage: {
+    label: "Unfair advantage", sub: "What do you have that others can't easily copy?",
+    items: [
+      "PM was a former trip leader — real user empathy",
+      "Built on existing internal systems — no 3rd-party licensing",
+      "Delivered in 3 months vs. 8+ for off-the-shelf",
+      "Preserved 15 years of categorization logic",
+      "Purpose-built for offline, field-based use"
+    ]
+  },
+  channels: {
+    label: "Channels", sub: "How will you reach your customers?",
+    items: [
+      "BRLT — 2-day in-person training at start of season",
+      "Backroads Intranet — on-demand reference materials",
+      "Global change management comms to 1,000+ leaders"
+    ]
+  },
+  segments: {
+    label: "Customer segments", sub: "Who has these problems?",
+    items: [
+      "Trip leaders (1,000+): field staff in 60+ countries, no laptops, cash-heavy vendors",
+      "Finance team (HQ): reconciling, auditing, reporting on all trip expenses",
+      "Early adopters: returning leaders trained at BRLT"
+    ]
+  },
+  cost: {
+    label: "Cost structure", sub: "What does it cost to deliver your solution?",
+    items: [
+      "~3 months engineering (front-end, back-end photo ingestion, mobile)",
+      "PM time: discovery, requirements, stakeholder alignment",
+      "Training: BRLT session design, intranet docs, global comms",
+      "Minimal infra cost — built on existing Backroads systems"
+    ]
+  },
+  revenue: {
+    label: "Revenue streams", sub: "How will you create value? (internal tool)",
+    items: [
+      "Avoided finance headcount increases as company scaled",
+      "Reduced audit risk and potential compliance fines",
+      "Increased budget transparency — easier to catch fraud",
+      "Eliminated physical shipping costs from 60+ countries"
+    ]
+  }
+};
+
+function render(key) {
+  const el = document.getElementById(key);
+  const d = data[key];
+  el.innerHTML = `<h3>${d.label}</h3><p class="sub">${d.sub}</p><ul>${
+    d.items.map((item, i) =>
+      `<li>
+        <input value="${item.replace(/"/g, '&quot;')}" data-key="${key}" data-idx="${i}">
+        <button class="del" data-key="${key}" data-idx="${i}">&times;</button>
+      </li>`
+    ).join("")
+  }</ul><button class="add-btn" data-key="${key}">+ Add bullet</button>`;
+}
+
+function renderAll() { Object.keys(data).forEach(render); }
+
+document.addEventListener("input", (e) => {
+  if (e.target.matches(".cell li input")) {
+    const { key, idx } = e.target.dataset;
+    data[key].items[parseInt(idx)] = e.target.value;
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (e.target.matches(".del")) {
+    const { key, idx } = e.target.dataset;
+    data[key].items.splice(parseInt(idx), 1);
+    render(key);
+  }
+  if (e.target.matches(".add-btn")) {
+    const { key } = e.target.dataset;
+    data[key].items.push("");
+    render(key);
+    const inputs = document.querySelectorAll(`#${key} li input`);
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!e.target.matches(".cell li input")) return;
+  const { key, idx } = e.target.dataset;
+  const i = parseInt(idx);
+  if (e.key === "Enter") {
+    e.preventDefault();
+    data[key].items.splice(i + 1, 0, "");
+    render(key);
+    const inputs = document.querySelectorAll(`#${key} li input`);
+    if (inputs[i + 1]) inputs[i + 1].focus();
+  }
+  if (e.key === "Backspace" && e.target.value === "" && data[key].items.length > 1) {
+    e.preventDefault();
+    data[key].items.splice(i, 1);
+    render(key);
+    const inputs = document.querySelectorAll(`#${key} li input`);
+    const focusIdx = Math.max(0, i - 1);
+    if (inputs[focusIdx]) inputs[focusIdx].focus();
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
